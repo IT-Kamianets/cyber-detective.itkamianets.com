@@ -2,11 +2,27 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { provideHttpClient } from '@angular/common/http';
 import { provideTranslateService } from '@ngx-translate/core';
+import { signal } from '@angular/core';
 import { App } from './app';
 import { routes } from './app.routes';
 import { AuthService } from './core/services/auth.service';
 import { adminGuard } from './core/guards/admin.guard';
 import { HomeComponent } from './pages/home/home.component';
+import type { UserProfile } from './core/models/models';
+
+/** Minimal stub for AuthService that avoids Firebase initialization in unit tests */
+class MockAuthService {
+  readonly user = signal<UserProfile | null>(null);
+  readonly isGuest = signal<boolean>(true);
+  readonly isAdmin = signal<boolean>(false);
+  readonly loading = signal<boolean>(false);
+  readonly firebaseUser = signal<unknown>(null);
+  async login(_e: string, _p: string) {}
+  async register(_e: string, _p: string, _a: number, _c: boolean) {}
+  async logout() {}
+  async checkAnswer(_s: string, _a: string | string[]) { return Promise.reject(); }
+  async migrateGuestProgress(_a: unknown[]) { return Promise.reject(); }
+}
 
 describe('App', () => {
   beforeEach(async () => {
@@ -19,6 +35,7 @@ describe('App', () => {
           lang: 'uk',
           fallbackLang: 'uk',
         }),
+        { provide: AuthService, useClass: MockAuthService },
       ],
     }).compileComponents();
   });

@@ -16,12 +16,12 @@
 
 ## Технології
 - Angular (остання стабільна версія), standalone components, TypeScript strict, SCSS
-- Firebase: Authentication (email/пароль), Cloud Firestore, Cloud Storage, Cloud Functions (TypeScript, Node LTS, регіон europe-west), App Check, Hosting (з етапу 2)
+- Firebase: Authentication (email/пароль + anonymous sign-in), Cloud Firestore, Cloud Storage, Cloud Functions (TypeScript, Node LTS, регіон europe-west), App Check, Hosting (з етапу 2)
 - Тариф Blaze з Budget Alerts. Розробка і тести лише в емуляторах, бойова база не змінюється без ручного деплою
 - @angular/pwa (лише встановлення і кеш оболонки)
 - @ngx-translate/core для перекладів
 - Mobile-first, адаптивність для телефонів, планшетів і десктопа
-- Свайп не реалізовувати. Жодного localStorage для даних користувача: прогрес у Firestore
+- Свайп не реалізовувати. Жодного localStorage для даних користувача: прогрес у Firestore. Виняток — гостьовий прогрес в IndexedDB (база `cyber-detective`, сховище `guestProgress`).
 
 ## Шаблонні залежності і файли (з організації IT Kamianets)
 Проєкт відновлено з шаблону: пакети `@wawjs/*`, `@angular/ssr`, `@angular/platform-server`, `express`, `tailwindcss`, файли `.github/workflows/`, `tools/`, `src/feature/company/`, `src/feature/bootstrap/`, `src/data/company/`, `src/i18n/`, `src/environments/`, SSR-файли, `src/assets/` з логотипом шаблону. Шаблонні файли, які конфліктують з нашими, збережені в `_template/`.
@@ -75,14 +75,25 @@
 - Штрафів і платних підказок немає.
 - Рівень прогресу: кожні 100 балів новий рівень.
 - Бейджі: за перше проходження кожної категорії, за серію з 5 і 10 правильних відповідей підряд.
+- **Гостьові бали**: показуються лише з локальних даних IndexedDB, на сервері не зберігаються.
+
+## Гостьовий режим
+- Гість (anonymous user) має доступ до /practice, /theory, /glossary.
+- Прогрес гостя зберігається лише на пристрої, в **IndexedDB** (база `cyber-detective`, сховище `guestProgress`). Це виняток із правила про localStorage: у Firestore і localStorage гостьові дані не пишемо.
+- Гість не має `users`-документа і не має `progress` у Firestore.
+- Перевірка відповіді гостя через функцію `checkAnswer(scenarioId, answer)`: повертає `correct`, `explanation`, `points` (лише для показу). Нічого не записує в Firestore.
+- При реєстрації гостьовий прогрес переноситься через функцію `migrateGuestProgress(attempts)`: сервер перераховує бали сам. Клієнт надсилає лише спроби (`scenarioId`, `answer`, `timestamp`), не бали.
+- Після успішного переносу IndexedDB очищається.
+- Якщо гість реєструється, використовується `linkWithCredential` — зберігається той самий `uid`.
 
 ## Безпека і цілісність
 
 ### Автентифікація
-- Лише Firebase Authentication (email/пароль). Паролі не зберігаються в застосунку і не логуються.
+- Firebase Authentication: email/пароль та anonymous sign-in. Паролі не зберігаються в застосунку і не логуються.
+- Anonymous sign-in увімкнено. Гість входить анонімно автоматично при першому відкритті застосунку (`signInAnonymously`).
 - Мінімум 8 символів пароля, підказки складності українською та англійською.
 - Увімкнути Email enumeration protection.
-- Прогрес і бали доступні лише з підтвердженим email.
+- Прогрес і бали у Firestore доступні лише з підтвердженим email.
 
 ### Розділення даних
 - `scenarios/{id}`: публічні поля (title, theory, description, content, image, references, points, firstTryBonus, tier, type, published, schemaVersion, createdAt). Читання для авторизованих, запис лише адміністратору.

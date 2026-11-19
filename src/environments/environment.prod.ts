@@ -1,11 +1,13 @@
 export const environment: {
 	appVersion: string;
 	production: boolean;
+	useEmulators: boolean;
 	defaultLanguage: string;
 	languages: AppLanguage[];
 } = {
 	appVersion: '1.0.0',
 	production: true,
+	useEmulators: false,
 	defaultLanguage: 'uk',
 	languages: [
 		{

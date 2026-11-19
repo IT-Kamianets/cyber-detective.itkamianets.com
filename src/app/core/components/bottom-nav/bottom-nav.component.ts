@@ -7,12 +7,14 @@ import { TranslatePipe } from '@ngx-translate/core';
   imports: [RouterLink, RouterLinkActive, TranslatePipe],
   template: `
     <nav class="bottom-nav" aria-label="Мобільне меню">
-      <a routerLink="/practice" routerLinkActive="active" class="bottom-item">
+      <a routerLink="/glossary" routerLinkActive="active" class="bottom-item">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="11" cy="11" r="8"/>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/>
+          <path d="M8 7h8"/>
+          <path d="M8 11h8"/>
+          <path d="M8 15h5"/>
         </svg>
-        <span class="item-label">{{ 'NAV.PRACTICE' | translate }}</span>
+        <span class="item-label">{{ 'NAV.GLOSSARY' | translate }}</span>
       </a>
 
       <a routerLink="/theory" routerLinkActive="active" class="bottom-item">
@@ -23,14 +25,12 @@ import { TranslatePipe } from '@ngx-translate/core';
         <span class="item-label">{{ 'NAV.THEORY' | translate }}</span>
       </a>
 
-      <a routerLink="/glossary" routerLinkActive="active" class="bottom-item">
+      <a routerLink="/practice" routerLinkActive="active" class="bottom-item">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/>
-          <path d="M8 7h8"/>
-          <path d="M8 11h8"/>
-          <path d="M8 15h5"/>
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
         </svg>
-        <span class="item-label">{{ 'NAV.GLOSSARY' | translate }}</span>
+        <span class="item-label">{{ 'NAV.PRACTICE' | translate }}</span>
       </a>
     </nav>
   `,

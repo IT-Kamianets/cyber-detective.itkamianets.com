@@ -4,6 +4,7 @@
     "TAGLINE": "Cyber Investigation Platform"
   },
   "NAV": {
+    "HOME": "Home",
     "PRACTICE": "Practice",
     "THEORY": "Theory",
     "GLOSSARY": "Glossary"
@@ -11,7 +12,22 @@
   "AUTH": {
     "LOGIN": "Log In",
     "REGISTER": "Sign Up",
-    "LOGOUT": "Log Out"
+    "LOGOUT": "Log Out",
+    "EMAIL": "Email",
+    "EMAIL_PLACEHOLDER": "your@email.com",
+    "PASSWORD": "Password",
+    "PASSWORD_MIN": "At least 8 characters",
+    "PASSWORD_HINT": "At least 8 characters. Use letters, numbers, and symbols for stronger security.",
+    "AGE": "Age",
+    "AGE_PLACEHOLDER": "e.g. 17",
+    "CONSENT_TEXT": "I agree to the processing of my personal data in accordance with the",
+    "PRIVACY_POLICY": "Privacy Policy",
+    "VERIFY_EMAIL": "We sent you a confirmation email. Please check your inbox and click the link, then log in.",
+    "NO_ACCOUNT": "Don't have an account?",
+    "HAVE_ACCOUNT": "Already have an account?"
+  },
+  "COMMON": {
+    "LOADING": "Loading..."
   },
   "PAGES": {
     "HOME": {
@@ -19,6 +35,7 @@
       "GUEST": {
         "HERO_TITLE": "Become a Cyber Detective",
         "HERO_SUBTITLE": "An educational cybersecurity app built around interactive scenarios and digital investigations.",
+        "LOCAL_PROGRESS_NOTICE": "Your progress is saved on this device only. Sign up to save it forever.",
         "ABOUT_TITLE": "What is Cyber Detective?",
         "ABOUT_TEXT": "A digital security simulator. You inspect suspicious emails, phishing links, spoofed sites, QR codes, and public Wi-Fi networks to identify threats and protect yourself online.",
         "AUDIENCE_TITLE": "Who is it for?",
@@ -53,6 +70,10 @@
     "ADMIN": {
       "TITLE": "Admin Panel",
       "DESCRIPTION": "Administrative control panel for cases and platform management."
+    },
+    "PRIVACY": {
+      "TITLE": "Privacy Policy",
+      "LEAD": "We collect minimal data: email, nickname, registration date, and learning progress. Data is not shared with third parties. You can delete your account and all associated data at any time."
     }
   },
   "THEME": {

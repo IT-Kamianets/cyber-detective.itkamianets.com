@@ -14,20 +14,39 @@ export const routes: Routes = [
   },
   {
     path: 'practice',
-    loadComponent: () => import('./pages/practice/practice.component').then((m) => m.PracticeComponent),
+    loadComponent: () =>
+      import('./pages/practice/practice.component').then((m) => m.PracticeComponent),
   },
   {
     path: 'theory',
-    loadComponent: () => import('./pages/theory/theory.component').then((m) => m.TheoryComponent),
+    loadComponent: () =>
+      import('./pages/theory/theory.component').then((m) => m.TheoryComponent),
   },
   {
     path: 'glossary',
-    loadComponent: () => import('./pages/glossary/glossary.component').then((m) => m.GlossaryComponent),
+    loadComponent: () =>
+      import('./pages/glossary/glossary.component').then((m) => m.GlossaryComponent),
+  },
+  {
+    path: 'login',
+    loadComponent: () =>
+      import('./pages/login/login.component').then((m) => m.LoginComponent),
+  },
+  {
+    path: 'register',
+    loadComponent: () =>
+      import('./pages/register/register.component').then((m) => m.RegisterComponent),
+  },
+  {
+    path: 'privacy',
+    loadComponent: () =>
+      import('./pages/privacy/privacy.component').then((m) => m.PrivacyComponent),
   },
   {
     path: 'admin',
     canActivate: [adminGuard],
-    loadComponent: () => import('./pages/admin/admin.component').then((m) => m.AdminComponent),
+    loadComponent: () =>
+      import('./pages/admin/admin.component').then((m) => m.AdminComponent),
   },
   {
     path: '**',

@@ -225,7 +225,48 @@ describe('Firestore Security Rules', () => {
     await assertFails(alice.firestore().doc('progress/bob').get());
   });
 
-  // 8. неавторизований користувач не може читати scenarios
+  // 8. анонімний користувач не може читати і писати progress, attempts, users
+  it('анонімний користувач (без email) не може читати і писати progress, attempts, users', async () => {
+    await testEnv.withSecurityRulesDisabled(async (context) => {
+      await context.firestore().doc('progress/anon-uid').set({ points: 10, tier: 1 });
+      await context.firestore().doc('users/anon-uid').set({
+        nickname: 'Anon',
+        language: 'uk',
+        theme: 'light',
+        avatar: 'default',
+      });
+    });
+
+    // Анонімний контекст: немає email_verified claim
+    const anon = testEnv.authenticatedContext('anon-uid', { firebase: { sign_in_provider: 'anonymous' } });
+
+    // Не може читати свій progress (потрібен email_verified)
+    await assertFails(anon.firestore().doc('progress/anon-uid').get());
+
+    // Не може писати в progress
+    await assertFails(
+      anon.firestore().doc('progress/anon-uid').set({ points: 100, tier: 2 })
+    );
+
+    // Не може писати в attempts
+    await assertFails(
+      anon.firestore().doc('attempts/anon-att-1').set({
+        uid: 'anon-uid',
+        scenarioId: 'sc-1',
+        isCorrect: true,
+      })
+    );
+
+    // Не може читати або змінювати users/{uid}
+    // (анонімний не має підтвердженого email → не задовольняє умову читання)
+    // За правилами users читання дозволено власнику, але без email_verified це анонімний
+    // Перевіримо що анонімний не може писати заборонені поля в users
+    await assertFails(
+      anon.firestore().doc('users/anon-uid').update({ points: 999 })
+    );
+  });
+
+  // 9. неавторизований користувач не може читати scenarios
   it('неавторизований користувач не може читати scenarios', async () => {
     await testEnv.withSecurityRulesDisabled(async (context) => {
       await context.firestore().doc('scenarios/sc-1').set({

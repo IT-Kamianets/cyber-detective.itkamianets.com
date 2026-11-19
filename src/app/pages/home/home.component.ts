@@ -1,10 +1,11 @@
 import { Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { AuthService } from '../../core/services/auth.service';
 
 @Component({
   selector: 'app-home',
-  imports: [TranslatePipe],
+  imports: [TranslatePipe, RouterLink],
   template: `
     <section class="page-container">
       @if (authService.user() === null) {
@@ -14,13 +15,21 @@ import { AuthService } from '../../core/services/auth.service';
           <h1 class="hero-title">{{ 'PAGES.HOME.GUEST.HERO_TITLE' | translate }}</h1>
           <p class="hero-subtitle">{{ 'PAGES.HOME.GUEST.HERO_SUBTITLE' | translate }}</p>
 
+          <!-- Блок про локальний прогрес -->
+          <div class="local-progress-notice">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            {{ 'PAGES.HOME.GUEST.LOCAL_PROGRESS_NOTICE' | translate }}
+          </div>
+
           <div class="hero-actions">
-            <button type="button" class="btn btn-primary" (click)="authService.register()">
+            <a routerLink="/register" class="btn btn-primary">
               {{ 'AUTH.REGISTER' | translate }}
-            </button>
-            <button type="button" class="btn btn-secondary" (click)="authService.login()">
+            </a>
+            <a routerLink="/login" class="btn btn-secondary">
               {{ 'AUTH.LOGIN' | translate }}
-            </button>
+            </a>
           </div>
         </div>
 
@@ -68,7 +77,7 @@ import { AuthService } from '../../core/services/auth.service';
               <h1 class="progress-title">{{ 'PAGES.HOME.PROGRESS.TITLE' | translate }}</h1>
               <p class="progress-subtitle">{{ 'PAGES.HOME.PROGRESS.SUBTITLE' | translate }}</p>
             </div>
-            <button type="button" class="btn btn-outline-sm" (click)="authService.logout()">
+            <button type="button" class="btn btn-outline-sm" (click)="onLogout()">
               {{ 'AUTH.LOGOUT' | translate }}
             </button>
           </header>
@@ -147,9 +156,28 @@ import { AuthService } from '../../core/services/auth.service';
       font-size: 1.125rem;
       color: var(--text-muted);
       max-width: 640px;
-      margin: 0 auto 2rem;
+      margin: 0 auto 1.5rem;
       line-height: 1.6;
     }
+
+    /* Local progress notice */
+    .local-progress-notice {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--badge-bg);
+      color: var(--primary);
+      border: 1px solid currentColor;
+      border-radius: 8px;
+      padding: 0.6rem 1rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      max-width: 520px;
+      text-align: left;
+      line-height: 1.4;
+    }
+
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
@@ -168,6 +196,7 @@ import { AuthService } from '../../core/services/auth.service';
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s ease;
+      text-decoration: none;
     }
     .btn-primary {
       background: var(--primary);
@@ -333,4 +362,12 @@ import { AuthService } from '../../core/services/auth.service';
 })
 export class HomeComponent {
   readonly authService = inject(AuthService);
+
+  async onLogout(): Promise<void> {
+    try {
+      await this.authService.logout();
+    } catch {
+      // ignore
+    }
+  }
 }
