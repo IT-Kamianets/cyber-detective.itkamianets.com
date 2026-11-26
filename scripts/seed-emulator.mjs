@@ -4,27 +4,22 @@
  * Run after emulators are started:
  *   node scripts/seed-emulator.mjs
  *
- * Requires FIRESTORE_EMULATOR_HOST env var or uses default 127.0.0.1:8080.
+ * Requires FIRESTORE_EMULATOR_HOST env var.
  */
 
-import { initializeApp } from 'firebase/app';
-import {
-  getFirestore,
-  connectFirestoreEmulator,
-  doc,
-  setDoc,
-} from 'firebase/firestore';
+import { initializeApp } from 'firebase-admin/app';
+import { getFirestore, Timestamp } from 'firebase-admin/firestore';
 
-process.env['FIRESTORE_EMULATOR_HOST'] =
-  process.env['FIRESTORE_EMULATOR_HOST'] ?? '127.0.0.1:8080';
+if (!process.env['FIRESTORE_EMULATOR_HOST']) {
+  console.error('FIRESTORE_EMULATOR_HOST must be set before seeding.');
+  process.exit(1);
+}
 
 const app = initializeApp({
-  apiKey: 'demo-key',
   projectId: 'demo-cyber-detective',
 });
 
 const db = getFirestore(app);
-connectFirestoreEmulator(db, '127.0.0.1', 8080);
 
 const scenarios = [
   // ── Tier 1 ───────────────────────────────────────────────────────────────
@@ -75,12 +70,12 @@ const scenarios = [
       en: 'Which of these passwords is the most secure?',
     },
     content: {
-      options: JSON.stringify([
+      options: [
         'password123',
         'Tr0ub4dor&3!xKz',
         'qwerty2024',
         '12345678',
-      ]),
+      ],
     },
     points: 10,
     firstTryBonus: 5,
@@ -108,7 +103,7 @@ const scenarios = [
       en: 'You are at a café and connected to "Free_CafeWiFi". You need to access your online banking. What do you do?',
     },
     content: {
-      actions: JSON.stringify([
+      actions: [
         { id: 'go-ahead', label: { uk: 'Зайти в банк одразу', en: 'Log in to bank directly' } },
         {
           id: 'use-vpn',
@@ -122,7 +117,7 @@ const scenarios = [
           id: 'do-nothing',
           label: { uk: 'Не заходити в банк у публічній мережі', en: 'Avoid banking on public Wi-Fi' },
         },
-      ]),
+      ],
     },
     points: 10,
     firstTryBonus: 5,
@@ -178,13 +173,13 @@ const scenarios = [
       en: 'Which 2FA options are the most secure? (select all that apply)',
     },
     content: {
-      options: JSON.stringify([
+      options: [
         { uk: 'SMS з кодом', en: 'SMS code' },
         { uk: 'Застосунок-автентифікатор (TOTP)', en: 'Authenticator app (TOTP)' },
         { uk: 'Email з кодом', en: 'Email code' },
         { uk: 'Апаратний ключ (FIDO2/WebAuthn)', en: 'Hardware key (FIDO2/WebAuthn)' },
-      ]),
-      multiple: 'true',
+      ],
+      multiple: true,
     },
     points: 15,
     firstTryBonus: 7,
@@ -213,7 +208,7 @@ const scenarios = [
     },
     content: {
       url: 'http://cafe-menu.site/order?ref=wifi_promo',
-      actions: JSON.stringify([
+      actions: [
         { id: 'proceed', label: { uk: 'Продовжую, виглядає нормально', en: 'Proceed, looks fine' } },
         {
           id: 'check-url',
@@ -223,7 +218,7 @@ const scenarios = [
           id: 'install-app',
           label: { uk: 'Встановлюю запропонований застосунок', en: 'Install the suggested app' },
         },
-      ]),
+      ],
     },
     points: 15,
     firstTryBonus: 7,
@@ -253,7 +248,7 @@ const scenarios = [
       en: 'You received an email from a service: "We detected unauthorized access to our database. Your password may be compromised." What is the correct sequence of actions?',
     },
     content: {
-      actions: JSON.stringify([
+      actions: [
         {
           id: 'change-only',
           label: { uk: 'Змінюю пароль лише у цьому сервісі', en: 'Change password only in this service' },
@@ -273,7 +268,7 @@ const scenarios = [
           id: 'check-hibp',
           label: { uk: 'Перевіряю на haveibeenpwned.com і далі за ситуацією', en: 'Check haveibeenpwned.com and act accordingly' },
         },
-      ]),
+      ],
     },
     points: 20,
     firstTryBonus: 10,
@@ -305,13 +300,13 @@ const scenarios = [
       en: 'Your computer is infected with ransomware. Files are encrypted. What is the best recovery strategy without paying the ransom?',
     },
     content: {
-      options: JSON.stringify([
+      options: [
         { uk: 'Заплатити викуп — це найшвидше', en: 'Pay the ransom — it is the fastest option' },
         { uk: 'Відновити файли з резервної копії', en: 'Restore files from a backup' },
         { uk: 'Переформатувати диск і перевстановити ОС', en: 'Reformat the drive and reinstall the OS' },
         { uk: 'Використати дешифратор з nomoreransom.org', en: 'Use a decryptor from nomoreransom.org' },
-      ]),
-      multiple: 'true',
+      ],
+      multiple: true,
     },
     points: 20,
     firstTryBonus: 10,
@@ -344,12 +339,12 @@ async function seed() {
   console.log('🌱 Seeding Firestore emulator...');
   for (const scenario of scenarios) {
     const { id, ...data } = scenario;
-    await setDoc(doc(db, 'scenarios', id), { ...data, createdAt: new Date().toISOString() });
+    await db.collection('scenarios').doc(id).set({ ...data, createdAt: Timestamp.now() });
     console.log(`  ✅ scenarios/${id}`);
   }
   for (const secret of secrets) {
     const { id, ...data } = secret;
-    await setDoc(doc(db, 'scenarioSecrets', id), data);
+    await db.collection('scenarioSecrets').doc(id).set(data);
     console.log(`  🔒 scenarioSecrets/${id}`);
   }
   console.log('✅ Seeding complete.');

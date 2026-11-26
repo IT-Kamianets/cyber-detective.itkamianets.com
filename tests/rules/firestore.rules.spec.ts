@@ -6,6 +6,7 @@ import {
   RulesTestEnvironment,
 } from '@firebase/rules-unit-testing';
 import { readFileSync } from 'node:fs';
+import { serverTimestamp } from 'firebase/firestore';
 
 const PROJECT_ID = 'demo-cyber-detective';
 
@@ -243,6 +244,19 @@ describe('Firestore Security Rules', () => {
     // Не може читати свій progress (потрібен email_verified)
     await assertFails(anon.firestore().doc('progress/anon-uid').get());
 
+    // Не може читати або створювати власний users-документ
+    await assertFails(anon.firestore().doc('users/anon-uid').get());
+    await assertFails(
+      anon.firestore().doc('users/anon-new').set({
+        nickname: 'Anon',
+        language: 'uk',
+        theme: 'light',
+        avatar: 'default',
+        createdAt: serverTimestamp(),
+        role: 'user',
+      })
+    );
+
     // Не може писати в progress
     await assertFails(
       anon.firestore().doc('progress/anon-uid').set({ points: 100, tier: 2 })
@@ -257,13 +271,71 @@ describe('Firestore Security Rules', () => {
       })
     );
 
-    // Не може читати або змінювати users/{uid}
-    // (анонімний не має підтвердженого email → не задовольняє умову читання)
-    // За правилами users читання дозволено власнику, але без email_verified це анонімний
-    // Перевіримо що анонімний не може писати заборонені поля в users
+    // Не може змінювати users/{uid}
     await assertFails(
       anon.firestore().doc('users/anon-uid').update({ points: 999 })
     );
+  });
+
+  it('непідтверджений password-користувач не створює users з admin-роллю або довільним createdAt', async () => {
+    const passwordUser = testEnv.authenticatedContext('password-user', {
+      email_verified: false,
+      firebase: { sign_in_provider: 'password' },
+    });
+
+    await assertFails(
+      passwordUser.firestore().doc('users/password-user').set({
+        nickname: 'Password user',
+        language: 'uk',
+        theme: 'light',
+        avatar: 'default',
+        createdAt: serverTimestamp(),
+        role: 'admin',
+      })
+    );
+
+    await assertFails(
+      passwordUser.firestore().doc('users/password-user').set({
+        nickname: 'Password user',
+        language: 'uk',
+        theme: 'light',
+        avatar: 'default',
+        createdAt: '2026-01-01T00:00:00Z',
+        role: 'user',
+      })
+    );
+  });
+
+  it('Google-користувач з підтвердженим email читає свій progress', async () => {
+    await testEnv.withSecurityRulesDisabled(async (context) => {
+      await context.firestore().doc('progress/google-user').set({ points: 50, tier: 1 });
+    });
+
+    const googleUser = testEnv.authenticatedContext('google-user', {
+      email_verified: true,
+      firebase: { sign_in_provider: 'google.com' },
+    });
+
+    await assertSucceeds(googleUser.firestore().doc('progress/google-user').get());
+  });
+
+  it('користувач не читає users іншого uid', async () => {
+    await testEnv.withSecurityRulesDisabled(async (context) => {
+      await context.firestore().doc('users/bob').set({
+        nickname: 'Bob',
+        language: 'uk',
+        theme: 'light',
+        avatar: 'default',
+        role: 'user',
+      });
+    });
+
+    const alice = testEnv.authenticatedContext('alice', {
+      email_verified: true,
+      firebase: { sign_in_provider: 'password' },
+    });
+
+    await assertFails(alice.firestore().doc('users/bob').get());
   });
 
   // 9. неавторизований користувач не може читати scenarios

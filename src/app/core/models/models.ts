@@ -12,7 +12,7 @@ export interface Scenario {
   theory?: LocalizedText;
   description: LocalizedText;
   image?: { storagePath: string; alt: LocalizedText };
-  content?: Record<string, string>;
+  content?: Record<string, any>;
   points: number;
   firstTryBonus: number;
   references?: { title: string; url: string }[];

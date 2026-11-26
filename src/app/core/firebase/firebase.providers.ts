@@ -1,42 +1,20 @@
-import { InjectionToken, inject } from '@angular/core';
-import { initializeApp, FirebaseApp } from 'firebase/app';
-import { getAuth, Auth, connectAuthEmulator } from 'firebase/auth';
-import { getFirestore, Firestore, connectFirestoreEmulator } from 'firebase/firestore';
-import { firebaseConfig } from '../../../environments/firebase.config';
-import { environment } from '../../../environments/environment';
+import { InjectionToken, Provider } from '@angular/core';
+import type { FirebaseApp } from 'firebase/app';
+import type { Auth } from 'firebase/auth';
+import type { Firestore } from 'firebase/firestore';
 
-/** Singleton Firebase App */
-export const FIREBASE_APP = new InjectionToken<FirebaseApp>('FIREBASE_APP', {
-  providedIn: 'root',
-  factory: () => initializeApp(firebaseConfig),
-});
+export const FIREBASE_APP = new InjectionToken<FirebaseApp>('FIREBASE_APP');
+export const FIREBASE_AUTH = new InjectionToken<Auth>('FIREBASE_AUTH');
+export const FIREBASE_FIRESTORE = new InjectionToken<Firestore>('FIREBASE_FIRESTORE');
 
-/** Firebase Auth singleton with optional emulator connection */
-let _authConnected = false;
-export const FIREBASE_AUTH = new InjectionToken<Auth>('FIREBASE_AUTH', {
-  providedIn: 'root',
-  factory: () => {
-    const app = inject(FIREBASE_APP);
-    const auth = getAuth(app);
-    if (environment.useEmulators && !_authConnected) {
-      _authConnected = true;
-      connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true });
-    }
-    return auth;
-  },
-});
+export function provideFirebaseApp(factory: () => FirebaseApp): Provider {
+	return { provide: FIREBASE_APP, useFactory: factory };
+}
 
-/** Firestore singleton with optional emulator connection */
-let _firestoreConnected = false;
-export const FIREBASE_FIRESTORE = new InjectionToken<Firestore>('FIREBASE_FIRESTORE', {
-  providedIn: 'root',
-  factory: () => {
-    const app = inject(FIREBASE_APP);
-    const db = getFirestore(app);
-    if (environment.useEmulators && !_firestoreConnected) {
-      _firestoreConnected = true;
-      connectFirestoreEmulator(db, '127.0.0.1', 8080);
-    }
-    return db;
-  },
-});
+export function provideAuth(factory: () => Auth): Provider {
+	return { provide: FIREBASE_AUTH, useFactory: factory };
+}
+
+export function provideFirestore(factory: () => Firestore): Provider {
+	return { provide: FIREBASE_FIRESTORE, useFactory: factory };
+}

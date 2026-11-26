@@ -55,7 +55,36 @@
     },
     "PRACTICE": {
       "TITLE": "Practice",
-      "DESCRIPTION": "Hands-on tasks and interactive cybersecurity challenges."
+      "DESCRIPTION": "Hands-on tasks and interactive cybersecurity challenges.",
+      "LOADING": "Loading scenarios...",
+      "EMPTY": "No scenarios match the selected filters.",
+      "ERROR": "Failed to load scenarios. Please check your connection or try again later.",
+      "NOT_FOUND": "Scenario not found.",
+      "FILTER_TIER": "Tier",
+      "FILTER_ALL": "All",
+      "TIER": "Tier",
+      "POINTS": "points",
+      "FIRST_TRY_BONUS": "bonus",
+      "OPEN": "Open",
+      "LOCKED": "Locked",
+      "LOCKED_HINT": "Complete the previous tier first",
+      "BACK_TO_LIST": "Back to list",
+      "THEORY_TITLE": "Theory",
+      "ANSWER_BUTTON": "Submit Answer",
+      "CATEGORIES": {
+        "ALL": "All categories",
+        "PHISHING": "Phishing",
+        "PASSWORDS": "Passwords",
+        "NETWORK": "Network",
+        "SOCIAL_ENGINEERING": "Social Engineering",
+        "DATA_PRIVACY": "Data Privacy",
+        "MALWARE": "Malware"
+      },
+      "TYPES": {
+        "BINARY": "Safe / Dangerous",
+        "QUIZ": "Quiz",
+        "ACTION": "Action"
+      }
     },
     "THEORY": {
       "TITLE": "Theory",

@@ -18,6 +18,13 @@ export const routes: Routes = [
       import('./pages/practice/practice.component').then((m) => m.PracticeComponent),
   },
   {
+    path: 'practice/:id',
+    loadComponent: () =>
+      import('./pages/practice/scenario-detail/scenario-detail.component').then(
+        (m) => m.ScenarioDetailComponent
+      ),
+  },
+  {
     path: 'theory',
     loadComponent: () =>
       import('./pages/theory/theory.component').then((m) => m.TheoryComponent),

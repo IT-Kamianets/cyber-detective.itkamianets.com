@@ -61,6 +61,20 @@ export class AuthService {
   /** True if the current user has the admin custom claim */
   readonly isAdmin = signal<boolean>(false);
 
+  private _authReadyResolve?: () => void;
+
+  /** Resolves after the initial auth state is determined (including automatic anonymous sign-in) */
+  readonly authReady: Promise<void> = new Promise<void>((resolve) => {
+    this._authReadyResolve = resolve;
+  });
+
+  private _resolveAuthReady(): void {
+    if (this._authReadyResolve) {
+      this._authReadyResolve();
+      this._authReadyResolve = undefined;
+    }
+  }
+
   constructor() {
     this._init();
   }
@@ -73,8 +87,10 @@ export class AuthService {
         // Not signed in at all — sign in anonymously
         try {
           await signInAnonymously(this.auth);
+          console.log('anonymous auth ok');
         } catch {
           // Emulator may not be ready; ignore
+          this._resolveAuthReady();
         }
         return;
       }
@@ -86,6 +102,7 @@ export class AuthService {
         this.user.set(null);
         this.isAdmin.set(false);
         this.loading.set(false);
+        this._resolveAuthReady();
         return;
       }
 
@@ -95,6 +112,7 @@ export class AuthService {
         this.user.set(null);
         this.isAdmin.set(false);
         this.loading.set(false);
+        this._resolveAuthReady();
         return;
       }
 
@@ -115,6 +133,7 @@ export class AuthService {
       });
 
       this.loading.set(false);
+      this._resolveAuthReady();
     });
   }
 

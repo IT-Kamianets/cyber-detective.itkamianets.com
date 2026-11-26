@@ -8,7 +8,8 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "test:rules": "firebase emulators:exec --only firestore,storage \"vitest run tests/rules\"",
-    "seed": "node scripts/seed-emulator.mjs"
+    "seed": "node scripts/seed-emulator.mjs",
+    "admin:set": "npm --prefix functions run admin:set --"
   },
   "private": true,
   "packageManager": "npm@11.19.1",
@@ -41,7 +42,8 @@
     "@tailwindcss/postcss": "4.1.12",
     "@types/express": "5.0.1",
     "@types/node": "25.9.3",
-    "firebase-tools": "^15.36.0",
+    "firebase-admin": "^14.5.1",
+    "firebase-tools": "^15.37.0",
     "jsdom": "^30.0.0",
     "ng-packagr": "22.2.4",
     "postcss": "8.5.26",

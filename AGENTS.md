@@ -89,8 +89,9 @@
 ## Безпека і цілісність
 
 ### Автентифікація
-- Firebase Authentication: email/пароль та anonymous sign-in. Паролі не зберігаються в застосунку і не логуються.
+- Firebase Authentication: Email/Password, Google та Anonymous. Паролі не зберігаються в застосунку і не логуються.
 - Anonymous sign-in увімкнено. Гість входить анонімно автоматично при першому відкритті застосунку (`signInAnonymously`).
+- Google вважається підтвердженим email. Гість входить анонімно.
 - Мінімум 8 символів пароля, підказки складності українською та англійською.
 - Увімкнути Email enumeration protection.
 - Прогрес і бали у Firestore доступні лише з підтвердженим email.
@@ -111,6 +112,7 @@
 
 ### Rules
 - За замовчуванням доступ заборонено (`allow read, write: if false;`), дозволяється лише явно описане.
+- `isVerified() = request.auth.token.email_verified == true`; `isOwner(uid) = request.auth.uid == uid`; `isAnonymous() = request.auth.token.firebase.sign_in_provider == 'anonymous'`.
 - Перевірка `request.auth.token.admin` для адмін-операцій.
 - Валідація типів і діапазонів (`points` 0–100, `tier` 1–3).
 - Заборона змінювати `createdAt`, `uid`, `points` з клієнта.

@@ -13,12 +13,17 @@ service cloud.firestore {
           && request.auth.token.admin == true;
     }
 
+    function isVerified() {
+      return isAuthenticated() && request.auth.token.email_verified == true;
+    }
+
     function isOwner(uid) {
       return isAuthenticated() && request.auth.uid == uid;
     }
 
-    function isVerifiedOwner(uid) {
-      return isOwner(uid) && request.auth.token.email_verified == true;
+    function isAnonymous() {
+      return isAuthenticated()
+          && request.auth.token.firebase.sign_in_provider == 'anonymous';
     }
 
     function isValidScenario(data) {
@@ -47,24 +52,26 @@ service cloud.firestore {
 
     // Progress: read only by verified owner, write denied from client
     match /progress/{uid} {
-      allow read: if isVerifiedOwner(uid);
+      allow read: if isOwner(uid) && isVerified();
       allow write: if false;
     }
 
     // Attempts: read only by verified owner, write denied from client
     match /attempts/{id} {
-      allow read: if isAuthenticated() 
-                  && request.auth.token.email_verified == true
-                  && (resource.data.uid == request.auth.uid || request.auth.uid == id);
+      allow read: if isVerified() && resource.data.uid == request.auth.uid;
       allow write: if false;
     }
 
     // Users: read and update only by owner with strict field allowlist
     match /users/{uid} {
-      allow read: if isOwner(uid);
+      allow read: if isOwner(uid) && !isAnonymous();
       allow create: if isOwner(uid)
-                    && request.resource.data.keys().hasOnly(['nickname', 'language', 'theme', 'avatar']);
+                    && !isAnonymous()
+                    && request.resource.data.keys().hasOnly(['nickname', 'language', 'theme', 'avatar', 'createdAt', 'role'])
+                    && request.resource.data.createdAt == request.time
+                    && request.resource.data.role == 'user';
       allow update: if isOwner(uid)
+                    && !isAnonymous()
                     && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nickname', 'language', 'theme', 'avatar']);
       allow delete: if false;
     }

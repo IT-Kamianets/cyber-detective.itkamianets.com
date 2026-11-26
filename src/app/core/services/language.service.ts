@@ -1,5 +1,6 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
+import type { LocalizedText } from '../models/models';
 
 export type LanguageCode = 'uk' | 'en';
 
@@ -34,6 +35,14 @@ export class LanguageService {
   toggleLanguage(): void {
     const next: LanguageCode = this.currentLang() === 'uk' ? 'en' : 'uk';
     this.setLanguage(next);
+  }
+
+  localize(text: LocalizedText | undefined | null): string {
+    if (!text) return '';
+    const lang = this.currentLang();
+    if (lang === 'en' && 'en' in text && text.en) return text.en;
+    if (lang === 'uk' && 'uk' in text && text.uk) return text.uk;
+    return text.uk ?? text.en ?? '';
   }
 
   private getInitialLang(): LanguageCode {

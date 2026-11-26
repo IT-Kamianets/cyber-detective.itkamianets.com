@@ -1,0 +1,222 @@
+[
+  {
+    "id": "phishing",
+    "term": {
+      "uk": "Фішинг",
+      "en": "Phishing"
+    },
+    "definition": {
+      "uk": "Вид інтернет-шахрайства, коли зловмисники надсилають підроблені листи чи повідомлення від імені відомих брендів або банків, щоб виманити логіни, паролі чи дані платіжних карток.",
+      "en": "A form of social engineering where attackers impersonate legitimate brands, institutions, or services to manipulate users into disclosing credentials, financial records, or sensitive information."
+    }
+  },
+  {
+    "id": "social-engineering",
+    "term": {
+      "uk": "Соціальна інженерія",
+      "en": "Social Engineering"
+    },
+    "definition": {
+      "uk": "Сукупність психологічних прийомів і маніпуляцій, які спонукають людину добровільно передати конфіденційні дані, надати доступ до системи або виконати небезпечні дії в інтересах зловмисника.",
+      "en": "Psychological manipulation techniques used to exploit human trust, curiosity, or fear, tricking people into making security mistakes or divulging confidential data."
+    }
+  },
+  {
+    "id": "2fa",
+    "term": {
+      "uk": "2FA (Двофакторна автентифікація)",
+      "en": "2FA (Two-Factor Authentication)"
+    },
+    "definition": {
+      "uk": "Метод захисту облікового запису, що вимагає два різних типи підтвердження особи під час входу: наприклад, звичайний пароль плюс разовий код із додатка або апаратний ключ.",
+      "en": "An identity verification layer requiring two distinct factors before granting account access, typically pairing a secret password with an authenticator app code or security key."
+    }
+  },
+  {
+    "id": "totp",
+    "term": {
+      "uk": "TOTP (Одноразовий пароль за часом)",
+      "en": "TOTP (Time-based One-Time Password)"
+    },
+    "definition": {
+      "uk": "Алгоритм генерації тимчасових одноразових кодів (зазвичай 6 цифр), які оновлюються кожні 30 секунд у спеціальному додатку (Google Authenticator, Bitwarden тощо) без потреби в інтернеті чи SMS.",
+      "en": "An open standard algorithm that computes short, time-limited numerical passcodes (often changing every 30 seconds) inside an authenticator app without requiring network connectivity or SMS."
+    }
+  },
+  {
+    "id": "fido2",
+    "term": {
+      "uk": "FIDO2",
+      "en": "FIDO2"
+    },
+    "definition": {
+      "uk": "Сучасний стандарт безпечної безпарольної або двофакторної автентифікації на основі асиметричної криптографії, який використовує фізичні USB/NFC-ключі (наприклад, YubiKey) або біометрію пристрою.",
+      "en": "An open authentication framework enabling phishing-resistant login experiences via asymmetric cryptographic credentials, physical hardware security keys, or on-device biometrics."
+    }
+  },
+  {
+    "id": "vpn",
+    "term": {
+      "uk": "VPN (Віртуальна приватна мережа)",
+      "en": "VPN (Virtual Private Network)"
+    },
+    "definition": {
+      "uk": "Технологія, яка створює зашифрований тунель між вашим пристроєм і віддаленим сервером, захищаючи трафік від перехоплення сторонніми особами у відкритих або ненадійних мережах.",
+      "en": "A secure, encrypted communications tunnel between a user's device and a remote gateway, shielding network traffic and IP metadata from eavesdropping across untrusted networks."
+    }
+  },
+  {
+    "id": "malware",
+    "term": {
+      "uk": "Шкідливе ПЗ (Malware)",
+      "en": "Malware (Malicious Software)"
+    },
+    "definition": {
+      "uk": "Будь-яке програмне забезпечення, створене для завдання шкоди комп'ютеру, крадіжки даних, шпигування за користувачем або отримання несанкціонованого контролю над системою.",
+      "en": "Any intrusive software purposely crafted to disrupt operations, steal sensitive files, monitor behavior, or seize unauthorized control over host devices and networks."
+    }
+  },
+  {
+    "id": "ransomware",
+    "term": {
+      "uk": "Вимагач (Ransomware)",
+      "en": "Ransomware"
+    },
+    "definition": {
+      "uk": "Різновид шкідливих програм, які шифрують файли на пристрої жертви або блокують екран і вимагають сплату викупу (переважно в криптовалюті) за надання ключа відновлення.",
+      "en": "Malicious code that encrypts the victim's storage or locks their system, demanding financial extortion payments (usually in cryptocurrency) in exchange for decryption keys."
+    }
+  },
+  {
+    "id": "trojan",
+    "term": {
+      "uk": "Троянська програма (Троян)",
+      "en": "Trojan Horse"
+    },
+    "definition": {
+      "uk": "Шкідлива програма, яка маскується під корисне чи безпечне програмне забезпечення (гру, оновлення або утиліту), але приховано виконує небезпечні дії в системі.",
+      "en": "Deceptive malicious software disguised as legitimate utility files, games, or media that conceals covert destructive or surveillance capabilities once executed."
+    }
+  },
+  {
+    "id": "data-breach",
+    "term": {
+      "uk": "Витік даних",
+      "en": "Data Breach"
+    },
+    "definition": {
+      "uk": "Інцидент безпеки, у результаті якого конфіденційні, персональні чи комерційні дані потрапляють до рук сторонніх осіб без законного дозволу через злам, помилку в конфігурації чи викрадення носія.",
+      "en": "A confirmed security incident wherein protected, sensitive, or personal records are unlawfully viewed, copied, transmitted, or stolen by unauthorized parties."
+    }
+  },
+  {
+    "id": "spoofing",
+    "term": {
+      "uk": "Спуфінг",
+      "en": "Spoofing"
+    },
+    "definition": {
+      "uk": "Підробка ідентифікаційних даних (адреси відправника email, номера телефону, IP-адреси чи доменного імені), щоб видати фальшиве джерело інформації за надійне та довірене.",
+      "en": "The malicious falsification of identity indicators, such as sender headers, phone caller IDs, IP routes, or hostnames, to disguise origins and masquerade as trusted entities."
+    }
+  },
+  {
+    "id": "brute-force",
+    "term": {
+      "uk": "Брутфорс (Перебір паролів)",
+      "en": "Brute-force Attack"
+    },
+    "definition": {
+      "uk": "Метод зламу, за якого зловмисник або автоматична програма послідовно перебирає всі можливі комбінації символів чи слова за словником, доки не знайде правильний пароль або ключ шифрування.",
+      "en": "A trial-and-error cryptographic attack that methodically generates and tests every conceivable character combination or dictionary entry until the matching secret is found."
+    }
+  },
+  {
+    "id": "hashing",
+    "term": {
+      "uk": "Хешування",
+      "en": "Hashing"
+    },
+    "definition": {
+      "uk": "Незворотне математичне перетворення довільного обсягу даних у рядок фіксованої довжини (хеш), за яким неможливо відновити вихідний текст, але можна перевірити його автентичність.",
+      "en": "A one-way cryptographic mathematical function transforming variable-sized input data into a fixed-length checksum, enabling integrity and password verification without storing plaintext."
+    }
+  },
+  {
+    "id": "salt",
+    "term": {
+      "uk": "Сіль (Salt)",
+      "en": "Salt (Cryptographic)"
+    },
+    "definition": {
+      "uk": "Випадковий рядок даних, який додається до пароля перед його хешуванням для захисту від атак за допомогою попередньо обчислених таблиць (райдужних таблиць) і ускладнення масового зламу.",
+      "en": "Random data bits appended to passwords prior to cryptographic hashing, preventing identical inputs from generating identical hashes and neutralizing precomputed rainbow-table lookups."
+    }
+  },
+  {
+    "id": "https",
+    "term": {
+      "uk": "HTTPS",
+      "en": "HTTPS (Hypertext Transfer Protocol Secure)"
+    },
+    "definition": {
+      "uk": "Розширення протоколу HTTP, яке шифрує зв'язок між браузером і сайтом за допомогою протоколів TLS/SSL, захищаючи передані дані від підслуховування чи підміни.",
+      "en": "A secured variant of standard web HTTP communications that employs TLS encryption to guarantee data confidentiality, message integrity, and remote server authentication."
+    }
+  },
+  {
+    "id": "sim-swap",
+    "term": {
+      "uk": "SIM-swap (Заміна SIM-картки)",
+      "en": "SIM-swap Fraud"
+    },
+    "definition": {
+      "uk": "Шахрайська схема, коли зловмисник обманом переконує мобільного оператора перевипустити чужу SIM-картку на свій носій, отримуючи доступ до вхідних дзвінків і SMS-кодів банків.",
+      "en": "An identity theft scheme where social engineers persuade a cellular carrier to transfer a victim's active mobile number to an adversary-owned SIM card, intercepting verification SMS codes."
+    }
+  },
+  {
+    "id": "malicious-link",
+    "term": {
+      "uk": "Зловмисне посилання",
+      "en": "Malicious Link"
+    },
+    "definition": {
+      "uk": "Гіперпосилання, створене для перенаправлення користувача на фішинговий сайт, прихованого завантаження вірусів або запуску шкідливих сценаріїв без відома жертви.",
+      "en": "A deceptive hyperlink engineered to silently download malicious payloads, compromise browser sessions, or lure visitors toward credential-harvesting phishing portals."
+    }
+  },
+  {
+    "id": "backup",
+    "term": {
+      "uk": "Резервна копія (Backup)",
+      "en": "Backup"
+    },
+    "definition": {
+      "uk": "Дублікат важливих файлів або всієї системи, збережений на окремому фізичному носії чи в захищеній хмарі для швидкого відновлення у разі технічного збою, втрати або атаки вірусів.",
+      "en": "A redundant copy of critical files or entire computing systems stored on isolated media or cloud infrastructure to facilitate operational recovery following data corruption or ransomware attacks."
+    }
+  },
+  {
+    "id": "email-enumeration",
+    "term": {
+      "uk": "Email enumeration (Перебір email-адрес)",
+      "en": "Email Enumeration"
+    },
+    "definition": {
+      "uk": "Вразливість форми входу або скидання пароля, яка видає різну реакцію для зареєстрованих і незареєстрованих адрес, дозволяючи зловмисникам перевіряти наявність акаунта користувача в сервісі.",
+      "en": "A security weakness in registration or password recovery flows that leaks distinct messages, letting attackers verify whether an email address possesses an active account on the target platform."
+    }
+  },
+  {
+    "id": "public-key-encryption",
+    "term": {
+      "uk": "Зашифрування з відкритим ключем",
+      "en": "Public-key Encryption (Asymmetric)"
+    },
+    "definition": {
+      "uk": "Асиметричне шифрування, що використовує пару пов'язаних математично ключів: відкритий (публічний) для шифрування інформації будь-ким і секретний (приватний) виключно для її розшифрування адресатом.",
+      "en": "An asymmetric cryptographic paradigm employing paired mathematical keys: a publicly shared key to encrypt messages and an exclusively guarded private key held by the recipient for decryption."
+    }
+  }
+]
