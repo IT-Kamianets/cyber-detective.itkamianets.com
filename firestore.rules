@@ -68,10 +68,13 @@ service cloud.firestore {
       allow create: if isOwner(uid)
                     && !isAnonymous()
                     && request.resource.data.keys().hasOnly(['nickname', 'language', 'theme', 'avatar', 'createdAt', 'role'])
-                    && request.resource.data.createdAt == request.time
+                    && request.resource.data.createdAt is timestamp
+                    && request.resource.data.createdAt > request.time - duration.value(5, 'm')
+                    && request.resource.data.createdAt < request.time + duration.value(5, 'm')
                     && request.resource.data.role == 'user';
       allow update: if isOwner(uid)
                     && !isAnonymous()
+                    && resource != null
                     && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nickname', 'language', 'theme', 'avatar']);
       allow delete: if false;
     }

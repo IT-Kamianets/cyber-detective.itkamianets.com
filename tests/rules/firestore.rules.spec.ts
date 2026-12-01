@@ -6,7 +6,7 @@ import {
   RulesTestEnvironment,
 } from '@firebase/rules-unit-testing';
 import { readFileSync } from 'node:fs';
-import { serverTimestamp } from 'firebase/firestore';
+import { serverTimestamp, Timestamp } from 'firebase/firestore';
 
 const PROJECT_ID = 'demo-cyber-detective';
 
@@ -277,7 +277,7 @@ describe('Firestore Security Rules', () => {
     );
   });
 
-  it('непідтверджений password-користувач не створює users з admin-роллю або довільним createdAt', async () => {
+  it('непідтверджений password-користувач не створює users з admin-роллю або довільним createdAt, але може створити профіль з поточним createdAt і role user', async () => {
     const passwordUser = testEnv.authenticatedContext('password-user', {
       email_verified: false,
       firebase: { sign_in_provider: 'password' },
@@ -301,6 +301,29 @@ describe('Firestore Security Rules', () => {
         theme: 'light',
         avatar: 'default',
         createdAt: '2026-01-01T00:00:00Z',
+        role: 'user',
+      })
+    );
+
+    const pastTimestamp = Timestamp.fromMillis(Date.now() - 10 * 60 * 1000);
+    await assertFails(
+      passwordUser.firestore().doc('users/password-user').set({
+        nickname: 'Password user',
+        language: 'uk',
+        theme: 'light',
+        avatar: 'default',
+        createdAt: pastTimestamp,
+        role: 'user',
+      })
+    );
+
+    await assertSucceeds(
+      passwordUser.firestore().doc('users/password-user').set({
+        nickname: 'Password user',
+        language: 'uk',
+        theme: 'light',
+        avatar: 'default',
+        createdAt: serverTimestamp(),
         role: 'user',
       })
     );
