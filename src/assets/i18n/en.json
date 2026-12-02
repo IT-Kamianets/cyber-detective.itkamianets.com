@@ -89,11 +89,13 @@
     "THEORY": {
       "TITLE": "Theory",
       "DESCRIPTION": "Essential and advanced cybersecurity knowledge: phishing, strong passwords, social engineering, and data privacy.",
+      "LOADING": "Loading materials…",
       "EMPTY": "Theory sections are being prepared. Learning materials will appear here soon."
     },
     "GLOSSARY": {
       "TITLE": "Glossary",
       "DESCRIPTION": "A dictionary of key cybersecurity terms explained in plain language.",
+      "LOADING": "Loading terms…",
       "EMPTY": "Glossary terms are currently being prepared for publication."
     },
     "ADMIN": {

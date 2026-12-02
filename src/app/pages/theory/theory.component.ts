@@ -1,11 +1,19 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { firstValueFrom } from 'rxjs';
 import { TranslatePipe } from '@ngx-translate/core';
+import { LanguageService } from '../../core/services/language.service';
+
+export interface TheorySection {
+  heading: { uk: string; en?: string };
+  body: { uk: string; en?: string };
+}
 
 export interface TheoryTopic {
   id: string;
-  title: string;
-  description?: string;
-  icon?: string;
+  title: { uk: string; en?: string };
+  summary?: { uk: string; en?: string };
+  sections?: TheorySection[];
 }
 
 @Component({
@@ -18,7 +26,11 @@ export interface TheoryTopic {
         <p class="page-description">{{ 'PAGES.THEORY.DESCRIPTION' | translate }}</p>
 
         <div class="topics-container">
-          @if (topics.length === 0) {
+          @if (loading()) {
+            <div class="empty-state">
+              <p class="empty-text">{{ 'PAGES.THEORY.LOADING' | translate }}</p>
+            </div>
+          } @else if (topics().length === 0) {
             <div class="empty-state">
               <span class="empty-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -30,11 +42,21 @@ export interface TheoryTopic {
             </div>
           } @else {
             <ul class="topics-list">
-              @for (topic of topics; track topic.id) {
+              @for (topic of topics(); track topic.id) {
                 <li class="topic-item">
-                  <h3 class="topic-title">{{ topic.title }}</h3>
-                  @if (topic.description) {
-                    <p class="topic-desc">{{ topic.description }}</p>
+                  <h3 class="topic-title">{{ lang.localize(topic.title) }}</h3>
+                  @if (topic.summary) {
+                    <p class="topic-desc">{{ lang.localize(topic.summary) }}</p>
+                  }
+                  @if (topic.sections && topic.sections.length > 0) {
+                    <div class="topic-sections">
+                      @for (section of topic.sections; track $index) {
+                        <div class="topic-section">
+                          <h4 class="section-heading">{{ lang.localize(section.heading) }}</h4>
+                          <p class="section-body">{{ lang.localize(section.body) }}</p>
+                        </div>
+                      }
+                    </div>
                   }
                 </li>
               }
@@ -111,9 +133,45 @@ export interface TheoryTopic {
       font-size: 0.9rem;
       color: var(--text-muted);
     }
+    .topic-sections {
+      margin-top: 0.85rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .section-heading {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 0.25rem;
+    }
+    .section-body {
+      font-size: 0.9rem;
+      color: var(--text-main);
+      line-height: 1.55;
+      margin: 0;
+    }
   `],
 })
-export class TheoryComponent {
-  // Список тем з заголовками (поки порожній для наповнення на наступних етапах)
-  topics: TheoryTopic[] = [];
+export class TheoryComponent implements OnInit {
+  private readonly http = inject(HttpClient);
+  readonly lang = inject(LanguageService);
+
+  readonly topics = signal<TheoryTopic[]>([]);
+  readonly loading = signal<boolean>(true);
+
+  async ngOnInit(): Promise<void> {
+    try {
+      const data = await firstValueFrom(
+        this.http.get<TheoryTopic[]>('assets/content/theory.json')
+      );
+      this.topics.set(data ?? []);
+    } catch {
+      this.topics.set([]);
+    } finally {
+      this.loading.set(false);
+    }
+  }
 }

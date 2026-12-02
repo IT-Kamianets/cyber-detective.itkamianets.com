@@ -1,10 +1,13 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { firstValueFrom } from 'rxjs';
 import { TranslatePipe } from '@ngx-translate/core';
+import { LanguageService } from '../../core/services/language.service';
 
 export interface GlossaryTerm {
   id: string;
-  term: string;
-  definition: string;
+  term: { uk: string; en?: string };
+  definition: { uk: string; en?: string };
 }
 
 @Component({
@@ -17,7 +20,11 @@ export interface GlossaryTerm {
         <p class="page-description">{{ 'PAGES.GLOSSARY.DESCRIPTION' | translate }}</p>
 
         <div class="glossary-container">
-          @if (terms.length === 0) {
+          @if (loading()) {
+            <div class="empty-state">
+              <p class="empty-text">{{ 'PAGES.GLOSSARY.LOADING' | translate }}</p>
+            </div>
+          } @else if (terms().length === 0) {
             <div class="empty-state">
               <span class="empty-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -31,10 +38,10 @@ export interface GlossaryTerm {
             </div>
           } @else {
             <dl class="terms-list">
-              @for (item of terms; track item.id) {
+              @for (item of terms(); track item.id) {
                 <div class="term-card">
-                  <dt class="term-title">{{ item.term }}</dt>
-                  <dd class="term-definition">{{ item.definition }}</dd>
+                  <dt class="term-title">{{ lang.localize(item.term) }}</dt>
+                  <dd class="term-definition">{{ lang.localize(item.definition) }}</dd>
                 </div>
               }
             </dl>
@@ -113,7 +120,23 @@ export interface GlossaryTerm {
     }
   `],
 })
-export class GlossaryComponent {
-  // Список термінів з полями term і definition (поки порожній для наповнення на наступних етапах)
-  terms: GlossaryTerm[] = [];
+export class GlossaryComponent implements OnInit {
+  private readonly http = inject(HttpClient);
+  readonly lang = inject(LanguageService);
+
+  readonly terms = signal<GlossaryTerm[]>([]);
+  readonly loading = signal<boolean>(true);
+
+  async ngOnInit(): Promise<void> {
+    try {
+      const data = await firstValueFrom(
+        this.http.get<GlossaryTerm[]>('assets/content/glossary.json')
+      );
+      this.terms.set(data ?? []);
+    } catch {
+      this.terms.set([]);
+    } finally {
+      this.loading.set(false);
+    }
+  }
 }
