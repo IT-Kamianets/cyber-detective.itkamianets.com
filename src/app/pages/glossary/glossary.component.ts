@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -8,6 +8,12 @@ export interface GlossaryTerm {
   id: string;
   term: { uk: string; en?: string };
   definition: { uk: string; en?: string };
+}
+
+export interface GlossaryGroup {
+  letter: string;
+  id: string;
+  items: GlossaryTerm[];
 }
 
 @Component({
@@ -37,14 +43,38 @@ export interface GlossaryTerm {
               <p class="empty-text">{{ 'PAGES.GLOSSARY.EMPTY' | translate }}</p>
             </div>
           } @else {
-            <dl class="terms-list">
-              @for (item of terms(); track item.id) {
-                <div class="term-card">
-                  <dt class="term-title">{{ lang.localize(item.term) }}</dt>
-                  <dd class="term-definition">{{ lang.localize(item.definition) }}</dd>
-                </div>
-              }
-            </dl>
+            <div class="search-box">
+              <input
+                type="search"
+                class="search-input"
+                [value]="searchQuery()"
+                (input)="onSearchInput($event)"
+                [placeholder]="'PAGES.GLOSSARY.SEARCH_PLACEHOLDER' | translate"
+                [attr.aria-label]="'PAGES.GLOSSARY.SEARCH_PLACEHOLDER' | translate"
+              />
+            </div>
+
+            @if (groupedTerms().length === 0) {
+              <div class="empty-state">
+                <p class="empty-text">{{ 'PAGES.GLOSSARY.NO_RESULTS' | translate }}</p>
+              </div>
+            } @else {
+              <div class="groups-wrapper">
+                @for (group of groupedTerms(); track group.letter) {
+                  <section class="glossary-group" [attr.aria-labelledby]="group.id">
+                    <h2 class="group-heading" [id]="group.id">{{ group.letter }}</h2>
+                    <dl class="terms-list">
+                      @for (item of group.items; track item.id) {
+                        <div class="term-card">
+                          <dt class="term-title">{{ lang.localize(item.term) }}</dt>
+                          <dd class="term-definition">{{ lang.localize(item.definition) }}</dd>
+                        </div>
+                      }
+                    </dl>
+                  </section>
+                }
+              </div>
+            }
           }
         </div>
       </div>
@@ -74,7 +104,25 @@ export interface GlossaryTerm {
       font-size: 1rem;
       color: var(--text-muted);
       line-height: 1.6;
-      margin-bottom: 2rem;
+      margin-bottom: 1.5rem;
+    }
+    .search-box {
+      margin-bottom: 1.75rem;
+    }
+    .search-input {
+      width: 100%;
+      padding: 0.65rem 1rem;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      background: var(--bg-surface-elevated);
+      color: var(--text-main);
+      font-size: 0.95rem;
+      transition: border-color 0.15s ease;
+    }
+    .search-input:focus {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+      border-color: var(--primary);
     }
     .empty-state {
       display: flex;
@@ -95,10 +143,24 @@ export interface GlossaryTerm {
       color: var(--text-muted);
       font-size: 0.95rem;
     }
-    .terms-list {
+    .groups-wrapper {
       display: flex;
       flex-direction: column;
-      gap: 1rem;
+      gap: 1.75rem;
+    }
+    .group-heading {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0 0 0.75rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .terms-list {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
     }
     .term-card {
       padding: 1rem 1.25rem;
@@ -126,6 +188,51 @@ export class GlossaryComponent implements OnInit {
 
   readonly terms = signal<GlossaryTerm[]>([]);
   readonly loading = signal<boolean>(true);
+  readonly searchQuery = signal<string>('');
+
+  readonly filteredTerms = computed(() => {
+    const query = this.searchQuery().trim().toLowerCase();
+    const list = this.terms();
+    if (!query) return list;
+
+    return list.filter((item) => {
+      const term = this.lang.localize(item.term).toLowerCase();
+      const def = this.lang.localize(item.definition).toLowerCase();
+      return term.includes(query) || def.includes(query);
+    });
+  });
+
+  readonly groupedTerms = computed<GlossaryGroup[]>(() => {
+    const locale = this.lang.currentLang();
+    const map = new Map<string, GlossaryTerm[]>();
+
+    for (const item of this.filteredTerms()) {
+      const text = this.lang.localize(item.term).trim();
+      const firstChar = text.charAt(0).toUpperCase();
+      const key = /^\p{L}$/u.test(firstChar) ? firstChar : '#';
+
+      const bucket = map.get(key) ?? [];
+      bucket.push(item);
+      map.set(key, bucket);
+    }
+
+    const keys = Array.from(map.keys()).sort((a, b) => {
+      if (a === '#') return 1;
+      if (b === '#') return -1;
+      return a.localeCompare(b, locale);
+    });
+
+    return keys.map((letter) => {
+      const items = [...(map.get(letter) ?? [])].sort((a, b) =>
+        this.lang.localize(a.term).localeCompare(this.lang.localize(b.term), locale)
+      );
+      return {
+        letter,
+        id: letter === '#' ? 'glossary-group-other' : `glossary-group-${letter}`,
+        items,
+      };
+    });
+  });
 
   async ngOnInit(): Promise<void> {
     try {
@@ -138,5 +245,10 @@ export class GlossaryComponent implements OnInit {
     } finally {
       this.loading.set(false);
     }
+  }
+
+  onSearchInput(event: Event): void {
+    const input = event.target as HTMLInputElement | null;
+    this.searchQuery.set(input?.value ?? '');
   }
 }
