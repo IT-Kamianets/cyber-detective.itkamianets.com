@@ -1,0 +1,233 @@
+[
+  {
+    "id": "phishing",
+    "title": {
+      "uk": "Фішинг: як розпізнати цифрову приманку",
+      "en": "Phishing: How to Spot Digital Bait"
+    },
+    "summary": {
+      "uk": "Фішинг — це спроба виманити ваші паролі або гроші під виглядом знайомих сервісів чи банків.",
+      "en": "Phishing is an attempt to trick you into revealing passwords or payment info by posing as trusted services or banks."
+    },
+    "sections": [
+      {
+        "heading": {
+          "uk": "Що таке фішинг?",
+          "en": "What is Phishing?"
+        },
+        "body": {
+          "uk": "Зловмисники надсилають листи чи повідомлення, які виглядають точно як справжні сповіщення від банку, пошти або магазину. Їхня мета — змусити вас перейти за посиланням і ввести свої секретні дані на підробленій сторінці. Завжди звертайте увагу на адресу відправника та тон повідомлення: паніка й штучний поспіх — перші ознаки пастки.",
+          "en": "Attackers send messages that closely resemble official notifications from your bank, courier, or favorite shop. Their goal is to lure you into clicking a link and entering credentials on a spoofed webpage. Always check the sender's actual address and tone: artificial urgency and panic are classic red flags."
+        }
+      },
+      {
+        "heading": {
+          "uk": "Як захиститися від фішингу?",
+          "en": "How to Stay Protected?"
+        },
+        "body": {
+          "uk": "Ніколи не переходьте за підозрілими посиланнями з повідомлень, навіть якщо вам обіцяють грошову допомогу або погрожують блокуванням рахунку. Якщо сумніваєтеся, відкрийте офіційний сайт чи застосунок сервісу власноруч. Увімкнення двофакторної автентифікації надійно захистить акаунт, навіть якщо ви випадково введете свій пароль.",
+          "en": "Never follow links in unsolicited messages, especially those promising instant rewards or threatening account closure. When in doubt, navigate to the official website or mobile app directly. Enabling two-factor authentication provides crucial protection even if your password is accidentally exposed."
+        }
+      }
+    ]
+  },
+  {
+    "id": "passwords",
+    "title": {
+      "uk": "Паролі та 2FA: надійний замок для акаунтів",
+      "en": "Passwords & 2FA: Solid Locks for Your Accounts"
+    },
+    "summary": {
+      "uk": "Довгий унікальний пароль разом із двофакторним захистом зводить ризик злому до мінімуму.",
+      "en": "A long unique password paired with two-factor authentication minimizes account hijacking risks."
+    },
+    "sections": [
+      {
+        "heading": {
+          "uk": "Анатомія надійного пароля",
+          "en": "Anatomy of a Strong Password"
+        },
+        "body": {
+          "uk": "Короткі паролі на зразок дат народження чи популярних слів підбираються автоматичними програмами за секунди. Надійний пароль має містити від 12–16 символів, поєднуючи літери різного регістру, цифри та спеціальні знаки. Головне правило кібергігієни — ніколи не використовувати один і той самий пароль для різних облікових записів.",
+          "en": "Short passwords containing birth dates or dictionary words can be cracked by automated tools in seconds. A resilient password should span 12–16+ characters, blending upper and lower case, numbers, and symbols. The golden rule is simple: never reuse passwords across different platforms."
+        }
+      },
+      {
+        "heading": {
+          "uk": "Чому двофакторна автентифікація обов'язкова?",
+          "en": "Why Two-Factor Authentication Matters"
+        },
+        "body": {
+          "uk": "Двофакторна автентифікація (2FA) вимагає додаткового підтвердження під час входу: код із програми або дотик до апаратного ключа. Навіть якщо хакери дізнаються ваш пароль унаслідок витоку, вони не зможуть увійти без другого фактора. Для безпеки обирайте додатки-автентифікатори (TOTP) замість SMS-повідомлень.",
+          "en": "Two-factor authentication (2FA) asks for a second piece of evidence when signing in, like an authenticator code or hardware key touch. Even if attackers obtain your password in a leak, they cannot enter without the second factor. Prefer authenticator apps (TOTP) or hardware tokens over SMS codes whenever possible."
+        }
+      }
+    ]
+  },
+  {
+    "id": "social-engineering",
+    "title": {
+      "uk": "Соціальна інженерія: маніпуляції та психологічні трюки",
+      "en": "Social Engineering: Psychological Manipulation"
+    },
+    "summary": {
+      "uk": "Хакери атакують не лише програмний код, а й людські емоції: довіру, страх, жадібність або цікавість.",
+      "en": "Hackers target human emotions rather than code: exploiting trust, fear, curiosity, or greed."
+    },
+    "sections": [
+      {
+        "heading": {
+          "uk": "Як працюють цифрові маніпулятори?",
+          "en": "How Manipulators Operate"
+        },
+        "body": {
+          "uk": "Зловмисники можуть телефонувати нібито від імені служби безпеки банку, техпідтримки або колег по роботі. Вони переконують терміново продиктувати код з SMS, переказати кошти на «безпечний рахунок» чи встановити програму віддаленого доступу. Будь-який тиск на емоції та вимога діяти негайно є сигналом про шахрайство.",
+          "en": "Attackers may call pretending to be bank fraud prevention, IT support, or company management. They convince you to dictate SMS codes, transfer money to a 'safe reserve', or install remote control tools. Emotional pressure and artificial urgency are hallmark signs of a social engineering attack."
+        }
+      },
+      {
+        "heading": {
+          "uk": "Правило безпечної паузи",
+          "en": "The Golden Rule: Take a Pause"
+        },
+        "body": {
+          "uk": "Якщо від вас терміново вимагають конфіденційні дані або фінансові дії, зупиніться і візьміть паузу. Покладіть слухавку і самостійно зателефонуйте до організації за офіційним номером, зазначеним на звороті банківської картки чи офіційному вебсайті. Жоден справжній співробітник банку ніколи не запитує паролі або CVV-коди.",
+          "en": "When asked for immediate financial actions or sensitive credentials, stop and take a breather. Hang up and dial the institution directly using verified contact details from the back of your payment card or official website. Genuine bank representatives will never ask for PINs, passwords, or CVV codes."
+        }
+      }
+    ]
+  },
+  {
+    "id": "public-wifi",
+    "title": {
+      "uk": "Публічний Wi-Fi: зручність із прихованими ризиками",
+      "en": "Public Wi-Fi: Convenience with Hidden Risks"
+    },
+    "summary": {
+      "uk": "Відкриті бездротові мережі в кафе та аеропортах можуть бути перехоплені або підроблені зловмисниками.",
+      "en": "Open wireless hotspots in cafés and transit hubs can be eavesdropped on or spoofed by attackers."
+    },
+    "sections": [
+      {
+        "heading": {
+          "uk": "Чим небезпечні відкриті точки доступу?",
+          "en": "Risks of Open Hotspots"
+        },
+        "body": {
+          "uk": "У публічних мережах без шифрування сторонні особи можуть перехоплювати передані незахищені дані. Шахраї також створюють фальшиві точки з назвами на зразок «Free_Cafe_WiFi», щоб пропускати весь ваш трафік через себе. Безпечніше користуватися мобільним інтернетом або надійним VPN.",
+          "en": "On open networks without encryption, third parties on the same network can intercept unencrypted data packets. Attackers also deploy rogue access points with innocent names like 'Free_Cafe_WiFi' to route all your traffic through malicious listeners. Mobile cellular data or trusted VPNs are much safer alternatives."
+        }
+      },
+      {
+        "heading": {
+          "uk": "Правила поведінки у публічних мережах",
+          "en": "Safe Browsing on Public Wi-Fi"
+        },
+        "body": {
+          "uk": "Не здійснюйте банківські операції та не вводьте паролі до важливих сервісів під час роботи у відкритих мережах. Завжди перевіряйте наявність HTTPS-з'єднання у адресному рядку браузера. Вимикайте автоматичне підключення до Wi-Fi на смартфоні та ноутбуці, коли перебуваєте поза домом.",
+          "en": "Avoid banking operations and entering critical passwords while tethered to unfamiliar hotspots. Ensure every site you browse enforces valid HTTPS. Disable automatic Wi-Fi joining on your devices when traveling in public spaces."
+        }
+      }
+    ]
+  },
+  {
+    "id": "qr-codes",
+    "title": {
+      "uk": "QR-коди: обережність при швидкому скануванні",
+      "en": "QR Codes: Caution Behind Quick Scans"
+    },
+    "summary": {
+      "uk": "Наклейка з QR-кодом у громадському місці може вести на шкідливий сайт або автоматичну оплату.",
+      "en": "A public QR sticker can silently redirect you to malware downloads or unauthorized payment forms."
+    },
+    "sections": [
+      {
+        "heading": {
+          "uk": "Як зловмисники використовують QR-коди?",
+          "en": "How QR Codes are Exploited"
+        },
+        "body": {
+          "uk": "Шахраї наклеюють власні підроблені QR-коди поверх справжніх на паркоматах, ресторанних меню чи плакатах. Після сканування телефон відкриває фішингову сторінку або пропонує завантажити шкідливий файл. Оскільки людина не може прочитати закодований текст очима, перевірка URL стає критично важливою.",
+          "en": "Scammers paste malicious QR stickers right over legitimate ones on parking meters, transit boards, and restaurant tables. Scanning can immediately navigate to phishing portals or prompt malicious app installs. Because human eyes cannot read QR pixels directly, verifying the resolved URL is essential."
+        }
+      },
+      {
+        "heading": {
+          "uk": "Як безпечно сканувати коди?",
+          "en": "Tips for Safe Scanning"
+        },
+        "body": {
+          "uk": "Використовуйте стандартний сканер камери, який спочатку показує повну адресу посилання перед його відкриттям. Зверніть увагу, чи немає слідів наклеювання чужого коду поверх оригінального. Ніколи не підтверджуйте оплату та не завантажуйте файли з ресурсів із підозрілими доменами.",
+          "en": "Use your native camera scanner that previews the full destination URL before navigating. Inspect stickers for signs of physical tampering or overlaid layers. Never authorize financial transfers or download executables from domains you cannot independently verify."
+        }
+      }
+    ]
+  },
+  {
+    "id": "data-breach",
+    "title": {
+      "uk": "Витоки даних: план дій у разі компрометації",
+      "en": "Data Breaches: Incident Response for Individuals"
+    },
+    "summary": {
+      "uk": "Якщо сервіс втратив базу даних, важливо оперативно змінити паролі та захистити пов'язані акаунти.",
+      "en": "When a platform suffers a database breach, prompt credential rotation and protection are vital."
+    },
+    "sections": [
+      {
+        "heading": {
+          "uk": "Що потрапляє у витоки?",
+          "en": "What Data Gets Exposed?"
+        },
+        "body": {
+          "uk": "Унаслідок атак на компанії до рук кіберзлочинців потрапляють бази з адресами електронної пошти, хешами паролів, номерами телефонів і персональними даними. Ці списки публікуються або перепродаються в даркнеті для масових атак методом брутфорсу чи цільового фішингу. Ви можете перевірити свій email на спеціалізованих сервісах на зразок haveibeenpwned.com.",
+          "en": "Successful intrusions into online platforms result in leaked email lists, hashed passwords, telephone numbers, and personal details. These databases circulate in dark web forums for automated credential stuffing and spear-phishing. You can monitor your email exposure using reputable resources like haveibeenpwned.com."
+        }
+      },
+      {
+        "heading": {
+          "uk": "Що робити, якщо ваші дані скомпрометовано?",
+          "en": "Immediate Action Steps"
+        },
+        "body": {
+          "uk": "Негайно змініть пароль у зламаному сервісі та на всіх інших сайтах, де використовувався такий самий або схожий пароль. Обов'язково активуйте двофакторну автентифікацію. Будьте уважні до вхідних листів і дзвінків: після витоків активність шахраїв суттєво зростає.",
+          "en": "Immediately reset your password on the affected service and anywhere else you shared that credential. Turn on two-factor authentication without delay. Remain vigilant against follow-up phishing attempts, as fraudsters weaponize leaked details for targeted deception."
+        }
+      }
+    ]
+  },
+  {
+    "id": "ransomware",
+    "title": {
+      "uk": "Програми-вимагачі: захист від цифрового шантажу",
+      "en": "Ransomware: Defending Against Digital Blackmail"
+    },
+    "summary": {
+      "uk": "Шкідливе ПЗ шифрує всі файли на пристрої та вимагає викуп за розшифрування.",
+      "en": "Ransomware irreversibly encrypts files and demands ransom payments for the recovery key."
+    },
+    "sections": [
+      {
+        "heading": {
+          "uk": "Як вимагачі потрапляють на комп'ютер?",
+          "en": "Infection Vectors"
+        },
+        "body": {
+          "uk": "Ransomware найчастіше маскується під вкладення у фішингових листах, піратські програми, активатори ліцензій або завантажується через незахищені вразливості в системі. Після запуску вірус непомітно шифрує документи, фотографії та бази даних, блокуючи до них доступ і вимагаючи викуп у криптовалюті.",
+          "en": "Ransomware typically spreads via malicious email attachments, cracked software, key generators, or unpatched OS vulnerabilities. Once launched, it silently encrypts documents, databases, and photos, leaving a ransom note demanding cryptocurrency payments for decryption."
+        }
+      },
+      {
+        "heading": {
+          "uk": "Як убезпечитися від втрати файлів?",
+          "en": "Mitigation and Recovery"
+        },
+        "body": {
+          "uk": "Найкращий захист від вимагачів — регулярні резервні копії на автономному зовнішньому диску чи захищеному хмарному сховищі. Сплата викупу ніколи не гарантує повернення файлів і лише підтримує злочинний бізнес. Якщо зараження сталося, зверніться до міжнародного проєкту nomoreransom.org, де зібрані безкоштовні інструменти розшифрування.",
+          "en": "The single most effective defense is keeping regular off-site or disconnected backups of all critical files. Paying ransoms is strongly discouraged because it guarantees nothing and funds criminal operations. If infected, search for free public decryptors through initiatives like nomoreransom.org."
+        }
+      }
+    ]
+  }
+]

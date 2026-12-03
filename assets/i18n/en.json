@@ -1,0 +1,125 @@
+{
+  "APP": {
+    "NAME": "Cyber Detective",
+    "TAGLINE": "Cyber Investigation Platform"
+  },
+  "NAV": {
+    "HOME": "Home",
+    "PRACTICE": "Practice",
+    "THEORY": "Theory",
+    "GLOSSARY": "Glossary"
+  },
+  "AUTH": {
+    "LOGIN": "Log In",
+    "REGISTER": "Sign Up",
+    "LOGOUT": "Log Out",
+    "EMAIL": "Email",
+    "EMAIL_PLACEHOLDER": "your@email.com",
+    "PASSWORD": "Password",
+    "PASSWORD_MIN": "At least 8 characters",
+    "PASSWORD_HINT": "At least 8 characters. Use letters, numbers, and symbols for stronger security.",
+    "AGE": "Age",
+    "AGE_PLACEHOLDER": "e.g. 17",
+    "CONSENT_TEXT": "I agree to the processing of my personal data in accordance with the",
+    "PRIVACY_POLICY": "Privacy Policy",
+    "VERIFY_EMAIL": "We sent you a confirmation email. Please check your inbox and click the link, then log in.",
+    "NO_ACCOUNT": "Don't have an account?",
+    "HAVE_ACCOUNT": "Already have an account?"
+  },
+  "COMMON": {
+    "LOADING": "Loading..."
+  },
+  "PAGES": {
+    "HOME": {
+      "TITLE": "Home",
+      "GUEST": {
+        "HERO_TITLE": "Become a Cyber Detective",
+        "HERO_SUBTITLE": "An educational cybersecurity app built around interactive scenarios and digital investigations.",
+        "LOCAL_PROGRESS_NOTICE": "Your progress is saved on this device only. Sign up to save it forever.",
+        "ABOUT_TITLE": "What is Cyber Detective?",
+        "ABOUT_TEXT": "A digital security simulator. You inspect suspicious emails, phishing links, spoofed sites, QR codes, and public Wi-Fi networks to identify threats and protect yourself online.",
+        "AUDIENCE_TITLE": "Who is it for?",
+        "AUDIENCE_TEXT": "Designed for teens aged 15+, students, and adults — both with and without IT backgrounds. Clear, accurate explanations with a light, humorous tone.",
+        "START_TITLE": "How to get started?",
+        "START_TEXT": "Sign up or log in to save your progress, unlock advanced tiers, and earn badges. Or jump straight into practice!"
+      },
+      "PROGRESS": {
+        "TITLE": "My Progress",
+        "SUBTITLE": "Your achievements and learning statistics",
+        "POINTS": "Points",
+        "LEVEL": "Level",
+        "STREAK": "Correct streak",
+        "BADGES_TITLE": "Badges",
+        "NO_BADGES": "No badges earned yet. Complete scenarios in Practice to earn your first badges!"
+      }
+    },
+    "PRACTICE": {
+      "TITLE": "Practice",
+      "DESCRIPTION": "Hands-on tasks and interactive cybersecurity challenges.",
+      "LOADING": "Loading scenarios...",
+      "EMPTY": "No scenarios match the selected filters.",
+      "ERROR": "Failed to load scenarios. Please check your connection or try again later.",
+      "NOT_FOUND": "Scenario not found.",
+      "FILTER_TIER": "Tier",
+      "FILTER_ALL": "All",
+      "TIER": "Tier",
+      "POINTS": "points",
+      "FIRST_TRY_BONUS": "bonus",
+      "OPEN": "Open",
+      "LOCKED": "Locked",
+      "LOCKED_HINT": "Complete the previous tier first",
+      "BACK_TO_LIST": "Back to list",
+      "THEORY_TITLE": "Theory",
+      "ANSWER_BUTTON": "Submit Answer",
+      "CATEGORIES": {
+        "ALL": "All categories",
+        "PHISHING": "Phishing",
+        "PASSWORDS": "Passwords",
+        "NETWORK": "Network",
+        "SOCIAL_ENGINEERING": "Social Engineering",
+        "DATA_PRIVACY": "Data Privacy",
+        "MALWARE": "Malware"
+      },
+      "TYPES": {
+        "BINARY": "Safe / Dangerous",
+        "QUIZ": "Quiz",
+        "ACTION": "Action"
+      }
+    },
+    "THEORY": {
+      "TITLE": "Theory",
+      "DESCRIPTION": "Essential and advanced cybersecurity knowledge: phishing, strong passwords, social engineering, and data privacy.",
+      "LOADING": "Loading materials…",
+      "EMPTY": "Theory sections are being prepared. Learning materials will appear here soon.",
+      "EXPAND_ALL": "Expand all",
+      "COLLAPSE_ALL": "Collapse all"
+    },
+    "GLOSSARY": {
+      "TITLE": "Glossary",
+      "DESCRIPTION": "A dictionary of key cybersecurity terms explained in plain language.",
+      "LOADING": "Loading terms…",
+      "EMPTY": "Glossary terms are currently being prepared for publication.",
+      "SEARCH_PLACEHOLDER": "Search term…",
+      "NO_RESULTS": "Nothing found."
+    },
+    "ADMIN": {
+      "TITLE": "Admin Panel",
+      "DESCRIPTION": "Administrative control panel for cases and platform management."
+    },
+    "PRIVACY": {
+      "TITLE": "Privacy Policy",
+      "LEAD": "We collect minimal data: email, nickname, registration date, and learning progress. Data is not shared with third parties. You can delete your account and all associated data at any time."
+    }
+  },
+  "THEME": {
+    "TOGGLE_TO_LIGHT": "Switch to light theme",
+    "TOGGLE_TO_DARK": "Switch to dark theme",
+    "LIGHT": "Light",
+    "DARK": "Dark"
+  },
+  "LANGUAGE": {
+    "SWITCH": "Switch language",
+    "UA": "UA",
+    "EN": "EN"
+  }
+}
